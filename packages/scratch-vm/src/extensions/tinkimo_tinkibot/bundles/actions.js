@@ -6,6 +6,10 @@ const display = {
     payload: args => ({command: 'display_image', image: args.IMAGE}),
     encode: value => `display:${value.image}`
 };
+const playSound = {
+    payload: args => ({command: 'play_sound', sound: args.SOUND}),
+    encode: value => `play:${value.sound}`
+};
 const musicNumber = value => Number(Number(value).toPrecision(6)).toString();
 
 module.exports = {
@@ -13,10 +17,7 @@ module.exports = {
         payload: args => ({command: 'button_led', button: args.BUTTON, state: args.STATE}),
         encode: value => `set:led ${value.button} ${value.state}`
     },
-    play_sound: {
-        payload: args => ({command: 'play_sound', sound: args.SOUND}),
-        encode: value => `play:${value.sound}`
-    },
+    play_sound: playSound,
     playNoteForBeats: {
         payload: (args, extension) => {
             const duration = extension._music.duration(args.BEATS);
@@ -44,7 +45,10 @@ module.exports = {
             null : {command: 'preload:image', file: args.IMAGE}),
         encode: value => `preload:image ${value.file}`
     },
-    display_image: display,
+    display_image: {
+        payload: args => (args.IMAGE === 'mj' ? playSound.payload({SOUND: args.IMAGE}) : display.payload(args)),
+        encode: value => (value.command === 'play_sound' ? playSound.encode(value) : display.encode(value))
+    },
     display_user_image: {
         payload: (args, extension) => (extension.getUserImageNames().includes(args.IMAGE) ?
             display.payload(args) : null),
