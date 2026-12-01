@@ -800,13 +800,13 @@ class TinkibotBlocks {
                 sound_options: {
                     acceptReporters: true,
                     items: ['startup', 'shutdown',"ugggh","growl","haha","sad",'charger','chicken',
-                        'dog-barking','faart','spell','strum']
+                        'dog-barking','faart','spell','strum', {text: 'He HeEEee', value: 'hehee'}]
                 },
                 image_options: {
                     acceptReporters: true,
                     items: ['annoyed','biker','builder','embarassed',
                         'feeling-ill','indian','love','sad',
-                        'logo', 'confused','happy','worried','game-over','scared']
+                        'logo', 'confused','happy','worried','game-over','scared', {text: 'MJ', value: 'mj'}]
                 }, 
                 letter_options: {
                     acceptReporters: true,
